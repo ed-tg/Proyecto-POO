@@ -15,7 +15,7 @@ public class Main {
 
     public static void main(String[] args) throws BodegaException {
         Inventario inventario = new Inventario();
-        DatosQuiosco.cargarCatalogo(inventario);   // más adelante vendrá de la base de datos
+        DatosQuiosco.cargarCatalogo(inventario);
 
         VentaService ventaService = new VentaService(inventario);
         ReporteService reporteService = new ReporteService(ventaService, inventario);

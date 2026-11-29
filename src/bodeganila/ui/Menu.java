@@ -43,14 +43,14 @@ public class Menu {
         do {
             System.out.println("\n===== BODEGA NILA =====");
             System.out.println("1. Productos\n2. Ventas\n3. Inventario\n4. Reportes\n0. Salir");
-            op = leerEntero("Opción: ");
+            op = leerEntero("Opcion: ");
             switch (op) {
                 case 1: menuProductos(); break;
                 case 2: menuVentas(); break;
                 case 3: menuInventario(); break;
                 case 4: menuReportes(); break;
                 case 0: System.out.println("Hasta luego."); break;
-                default: System.out.println("Opción no válida.");
+                default: System.out.println("Opcion no valida.");
             }
         } while (op != 0);
     }
@@ -60,8 +60,8 @@ public class Menu {
         do {
             System.out.println("\n--- PRODUCTOS ---");
             System.out.println("1. Listar\n2. Buscar por nombre\n3. Registrar\n4. Cambiar precio\n5. Dar de baja\n"
-                    + "6. Listar ordenado\n7. Listar por categoría\n8. Buscar por código (búsqueda binaria)\n"
-                    + "9. Último producto registrado\n0. Volver");
+                    + "6. Listar ordenado\n7. Listar por categoría\n8. Buscar por codigo (búsqueda binaria)\n"
+                    + "9. Ultimo producto registrado\n0. Volver");
             op = leerEntero("Opción: ");
             switch (op) {
                 case 1: ejecutarSeguro(() -> mostrarProductos(inventario.listarActivos())); break;
@@ -73,19 +73,19 @@ public class Menu {
                             System.out.println("Precio actualizado: " + p);
                         }); break;
                 case 5: ejecutarSeguro(() -> {
-                            inventario.darDeBaja(leerTexto("Código: "));
+                            inventario.darDeBaja(leerTexto("Codigo: "));
                             System.out.println("Producto dado de baja.");
                         }); break;
                 case 6: ejecutarSeguro(this::listarOrdenado); break;
                 case 7: ejecutarSeguro(this::listarPorCategoria); break;
                 case 8: ejecutarSeguro(() -> {
-                            Optional<Producto> p = inventario.buscarBinarioPorCodigo(leerTexto("Código: "));
-                            System.out.println(p.map(Object::toString).orElse("No existe ese código."));
+                            Optional<Producto> p = inventario.buscarBinarioPorCodigo(leerTexto("Codigo: "));
+                            System.out.println(p.map(Object::toString).orElse("No existe ese codigo."));
                         }); break;
                 case 9: System.out.println(inventario.ultimoProductoRegistrado()
-                            .map(Object::toString).orElse("Aún no hay productos.")); break;
+                            .map(Object::toString).orElse("Aun no hay productos.")); break;
                 case 0: break;
-                default: System.out.println("Opción no válida.");
+                default: System.out.println("Opcion no valida.");
             }
         } while (op != 0);
     }
@@ -94,8 +94,8 @@ public class Menu {
         int op;
         do {
             System.out.println("\n--- VENTAS ---");
-            System.out.println("1. Nueva venta\n2. Anular venta\n3. Última venta (ticket)\n4. Ventas recientes\n0. Volver");
-            op = leerEntero("Opción: ");
+            System.out.println("1. Nueva venta\n2. Anular venta\n3. Ultima venta (ticket)\n4. Ventas recientes\n0. Volver");
+            op = leerEntero("Opcion: ");
             switch (op) {
                 case 1: nuevaVenta(); break;
                 case 2: ejecutarSeguro(() -> {
@@ -104,10 +104,10 @@ public class Menu {
                             System.out.println("Venta anulada y stock devuelto.");
                         }); break;
                 case 3: System.out.println(ventaService.getUltimaVenta()
-                            .map(Venta::generarTicket).orElse("Aún no hay ventas.")); break;
+                            .map(Venta::generarTicket).orElse("Aun no hay ventas.")); break;
                 case 4: mostrarVentasRecientes(5); break;
                 case 0: break;
-                default: System.out.println("Opción no válida.");
+                default: System.out.println("Opcion no válida.");
             }
         } while (op != 0);
     }
@@ -117,22 +117,22 @@ public class Menu {
         do {
             System.out.println("\n--- INVENTARIO ---");
             System.out.println("1. Reponer stock\n2. Registrar merma\n3. Historial de un producto\n"
-                    + "4. Valor del inventario\n5. Últimos movimientos\n6. Producto más caro\n"
+                    + "4. Valor del inventario\n5. Ultimos movimientos\n6. Producto más caro\n"
                     + "7. Eliminar bajas sin ventas\n0. Volver");
-            op = leerEntero("Opción: ");
+            op = leerEntero("Opcion: ");
             switch (op) {
                 case 1: ejecutarSeguro(() -> {
-                            inventario.reponer(leerTexto("Código: "), leerDouble("Cantidad: "), "Reposición");
+                            inventario.reponer(leerTexto("Codigo: "), leerDouble("Cantidad: "), "Reposicion");
                             System.out.println("Stock repuesto.");
                         }); break;
                 case 2: ejecutarSeguro(() -> {
-                            String cod = leerTexto("Código: ");
+                            String cod = leerTexto("Codigo: ");
                             double cant = leerDouble("Cantidad perdida: ");
                             inventario.registrarAjuste(cod, cant, leerTexto("Motivo (vencido, roto...): "));
                             System.out.println("Merma registrada.");
                         }); break;
                 case 3: ejecutarSeguro(() -> {
-                            List<MovimientoInventario> hist = inventario.getHistorialDe(leerTexto("Código: "));
+                            List<MovimientoInventario> hist = inventario.getHistorialDe(leerTexto("Codigo: "));
                             if (hist.isEmpty()) System.out.println("Sin movimientos.");
                             for (MovimientoInventario m : hist) System.out.println(m);
                         }); break;
@@ -146,10 +146,10 @@ public class Menu {
                     for (MovimientoInventario m : recientes) System.out.println(m);
                     break;
                 case 6: System.out.println(inventario.productoMasCaro()
-                            .map(Object::toString).orElse("Aún no hay productos.")); break;
+                            .map(Object::toString).orElse("Aun no hay productos.")); break;
                 case 7: System.out.println("Productos eliminados: " + inventario.eliminarBajasSinVentas()); break;
                 case 0: break;
-                default: System.out.println("Opción no válida.");
+                default: System.out.println("Opcion no válida.");
             }
         } while (op != 0);
     }
@@ -158,26 +158,26 @@ public class Menu {
         int op;
         do {
             System.out.println("\n--- REPORTES ---");
-            System.out.println("1. Ventas del día\n2. Productos con stock bajo\n3. Más vendidos\n"
+            System.out.println("1. Ventas del día\n2. Productos con stock bajo\n3. Mas vendidos\n"
                     + "4. Ganancia estimada del día\n5. Productos vendidos hoy\n0. Volver");
-            op = leerEntero("Opción: ");
+            op = leerEntero("Opcion: ");
             switch (op) {
                 case 1: System.out.println(reporteService.generarReporteVentasDia(LocalDate.now())); break;
                 case 2: System.out.println(reporteService.generarReporteStockBajo()); break;
                 case 3:
                     List<Map.Entry<String, Double>> top = reporteService.productosMasVendidos(5);
-                    if (top.isEmpty()) System.out.println("Aún no hay ventas.");
+                    if (top.isEmpty()) System.out.println("Aun no hay ventas.");
                     for (Map.Entry<String, Double> e : top) System.out.println(e.getKey() + ": " + e.getValue());
                     break;
                 case 4: System.out.println("Ganancia estimada hoy: "
                             + Dinero.formatear(reporteService.gananciaEstimada(LocalDate.now()))); break;
                 case 5:
                     var vendidos = reporteService.productosVendidos(LocalDate.now());   // SortedSet, sin repetidos
-                    if (vendidos.isEmpty()) System.out.println("Aún no hay ventas hoy.");
+                    if (vendidos.isEmpty()) System.out.println("Aun no hay ventas hoy.");
                     for (Producto p : vendidos) System.out.println(p.getCodigo() + " - " + p.getNombre());
                     break;
                 case 0: break;
-                default: System.out.println("Opción no válida.");
+                default: System.out.println("Opcion no valida.");
             }
         } while (op != 0);
     }
@@ -193,14 +193,14 @@ public class Menu {
             op = leerEntero("Opción: ");
             switch (op) {
                 case 1: ejecutarSeguro(() -> {
-                            String cod = leerTexto("Código: ");
+                            String cod = leerTexto("Codigo: ");
                             double cant = leerDouble("Cantidad: ");
                             ventaService.agregarProducto(cod, cant);
                         }); break;
-                case 2: ejecutarSeguro(() -> ventaService.quitarProducto(leerTexto("Código a quitar: "))); break;
+                case 2: ejecutarSeguro(() -> ventaService.quitarProducto(leerTexto("Codigo a quitar: "))); break;
                 case 3: if (cobrar()) return; break;
                 case 0: ventaService.cancelarVenta(); System.out.println("Venta cancelada."); break;
-                default: System.out.println("Opción no válida.");
+                default: System.out.println("Opción no valida.");
             }
         } while (op != 0);
     }
@@ -212,16 +212,16 @@ public class Menu {
             BigDecimal total = ventaService.getVentaActual().getTotal();
             System.out.println("Total a cobrar: " + Dinero.formatear(total));
             System.out.println("1. Efectivo\n2. Yape\n3. Plin");
-            int m = leerEntero("Método: ");
+            int m = leerEntero("Metodo: ");
             MetodoPago metodo;
             if (m == 1) {
                 metodo = new Efectivo(leerBigDecimal("Monto recibido: "));
             } else if (m == 2 || m == 3) {
-                String operacion = leerTexto("N° de operación (opcional, Enter para omitir): ", true);
+                String operacion = leerTexto("N° de operacion (opcional, Enter para omitir): ", true);
                 metodo = new BilleteraDigital(m == 2 ? BilleteraDigital.Proveedor.YAPE
                                                      : BilleteraDigital.Proveedor.PLIN, operacion);
             } else {
-                throw new IllegalArgumentException("Método de pago no válido");
+                throw new IllegalArgumentException("Metodo de pago no valido");
             }
             Venta venta = ventaService.finalizarVenta(metodo);
             System.out.println("\n" + venta.generarTicket());
@@ -243,7 +243,7 @@ public class Menu {
 
     private void mostrarVentasRecientes(int maximo) {
         List<Venta> recientes = ventaService.getVentasRecientes();
-        if (recientes.isEmpty()) System.out.println("Aún no hay ventas.");
+        if (recientes.isEmpty()) System.out.println("Aun no hay ventas.");
         int mostradas = 0;
         for (Venta v : recientes) {
             if (mostradas++ >= maximo) break;
@@ -257,7 +257,7 @@ public class Menu {
     private void registrarProducto() throws Exception {
         System.out.println("Tipo: 1. Por unidad  2. Por paquete  3. Por peso (precio por kilo)");
         int tipo = leerEntero("Tipo: ");
-        String codigo = leerTexto("Código: ");
+        String codigo = leerTexto("Codigo: ");
         String nombre = leerTexto("Nombre (incluya el tamaño: 500 ml, 1 L, 400 g...): ");
         Categoria categoria = elegirCategoria();
         BigDecimal precio = leerBigDecimal("Precio de venta: ");
@@ -282,7 +282,7 @@ public class Menu {
         Categoria[] todas = Categoria.values();
         for (int i = 0; i < todas.length; i++) System.out.println((i + 1) + ". " + todas[i]);
         int n = leerEntero("Categoría: ");
-        if (n < 1 || n > todas.length) throw new IllegalArgumentException("Categoría no válida");
+        if (n < 1 || n > todas.length) throw new IllegalArgumentException("Categoria no valida");
         return todas[n - 1];
     }
 
@@ -350,7 +350,7 @@ public class Menu {
             }
             String texto = in.nextLine().trim();
             if (!texto.isEmpty() || permitirVacio) return texto;
-            System.out.println("[!] No puede quedar vacío.");
+            System.out.println("[!] No puede quedar vacio.");
         }
     }
 
@@ -359,7 +359,7 @@ public class Menu {
             try {
                 return Integer.parseInt(leerTexto(mensaje));
             } catch (NumberFormatException e) {
-                System.out.println("[!] Ingrese un número entero.");
+                System.out.println("[!] Ingrese un numero entero.");
             }
         }
     }
@@ -369,7 +369,7 @@ public class Menu {
             try {
                 return Double.parseDouble(leerTexto(mensaje).replace(',', '.'));
             } catch (NumberFormatException e) {
-                System.out.println("[!] Ingrese un número (ej. 2 o 1.5).");
+                System.out.println("[!] Ingrese un numero (ej. 2 o 1.5).");
             }
         }
     }
@@ -379,7 +379,7 @@ public class Menu {
             try {
                 return new BigDecimal(leerTexto(mensaje).replace(',', '.'));
             } catch (NumberFormatException e) {
-                System.out.println("[!] Ingrese un monto válido (ej. 2.50).");
+                System.out.println("[!] Ingrese un monto valido (ej. 2.50).");
             }
         }
     }

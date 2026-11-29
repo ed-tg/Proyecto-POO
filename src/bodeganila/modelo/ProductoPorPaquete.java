@@ -13,6 +13,8 @@ public final class ProductoPorPaquete extends Producto {
                               BigDecimal precio, double stock, double stockMinimo,
                               int unidadesPorPaquete) {
         super(codigo, nombre, categoria, precio, stock, stockMinimo);
+        if (stock != Math.floor(stock) || stockMinimo != Math.floor(stockMinimo))
+            throw new IllegalArgumentException("El stock y el mínimo deben ser enteros");
         if (unidadesPorPaquete <= 0) {
             throw new IllegalArgumentException("Las unidades por paquete deben ser mayores a 0");
         }

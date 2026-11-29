@@ -9,6 +9,8 @@ public final class ProductoPorUnidad extends Producto {
     public ProductoPorUnidad(String codigo, String nombre, Categoria categoria,
                              BigDecimal precio, double stock, double stockMinimo) {
         super(codigo, nombre, categoria, precio, stock, stockMinimo);
+        if (stock != Math.floor(stock) || stockMinimo != Math.floor(stockMinimo))
+            throw new IllegalArgumentException("El stock y el mínimo deben ser enteros");
     }
 
     @Override

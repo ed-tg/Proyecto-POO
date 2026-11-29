@@ -130,9 +130,10 @@ public class Inventario implements Iterable<Producto> {
         return Colecciones.maximoPor(listarActivos(), ComparadoresProducto.POR_PRECIO);
     }
 
-    /** Último producto registrado (SequencedMap.lastEntry en el repositorio). */
+    /** Último producto activo registrado. */
     public Optional<Producto> ultimoProductoRegistrado() {
-        return repositorio.ultimo();
+        List<Producto> activos = listarActivos();
+        return activos.isEmpty() ? Optional.empty() : Optional.of(activos.getLast());
     }
 
     // ------------------------------------------------------------ movimientos de stock

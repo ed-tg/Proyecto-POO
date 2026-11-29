@@ -24,7 +24,9 @@ public class VentaService {
         this.inventario = inventario;
     }
 
+    /** Abre una venta si no hay otra en curso. */
     public Venta iniciarVenta() {
+        if (ventaActual != null) throw new IllegalStateException("Ya hay una venta en curso");
         ventaActual = new Venta(siguienteNumero);
         return ventaActual;
     }
@@ -35,7 +37,8 @@ public class VentaService {
         exigirVentaActual();
         Producto producto = inventario.buscarPorCodigo(codigo);
         producto.validarCantidad(cantidad);
-        double total = ventaActual.getCantidadDe(producto) + cantidad;
+        double total = java.math.BigDecimal.valueOf(ventaActual.getCantidadDe(producto))
+                .add(java.math.BigDecimal.valueOf(cantidad)).doubleValue();
         if (!producto.hayStock(total)) {
             throw new StockInsuficienteException(producto.getNombre(), producto.getStock(), total);
         }

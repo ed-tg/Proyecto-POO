@@ -35,9 +35,10 @@ public class Venta implements Iterable<DetalleVenta> {
     /** Si el producto ya está en la venta, suma la cantidad en lugar de duplicar la línea. */
     public void agregarDetalle(Producto producto, double cantidad) {
         exigirEnCurso();
-        for (DetalleVenta d : detalles) {
+        for (int i = 0; i < detalles.size(); i++) {
+            DetalleVenta d = detalles.get(i);
             if (d.getProducto().equals(producto)) {
-                d.agregarCantidad(cantidad);
+                detalles.set(i, d.conCantidadAdicional(cantidad));
                 return;
             }
         }
@@ -102,7 +103,7 @@ public class Venta implements Iterable<DetalleVenta> {
         sb.append("-------------------------------------------\n");
         for (DetalleVenta d : detalles) {
             sb.append(String.format("%s%n   %s x %s = %s%n",
-                    d.getProducto().getNombre(), d.getCantidadTexto(),
+                    d.getNombreAplicado(), d.getCantidadTexto(),
                     Dinero.formatear(d.getPrecioAplicado()), Dinero.formatear(d.getSubtotal())));
         }
         sb.append("-------------------------------------------\n");

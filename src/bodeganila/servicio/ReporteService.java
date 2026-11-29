@@ -67,13 +67,14 @@ public class ReporteService {
         for (Venta v : ventaService.getVentas()) {
             if (v.getEstado() == EstadoVenta.COMPLETADA) {
                 for (DetalleVenta d : v.getDetalles()) {
-                    acumulado.merge(d.getProducto().getNombre(), d.getCantidad(), Double::sum);
+                    acumulado.merge(d.getProducto().getCodigo() + " - " + d.getNombreAplicado()
+                            + " (" + d.getProducto().getUnidadMedida().getAbreviatura() + ")", d.getCantidad(), Double::sum);
                 }
             }
         }
         List<Map.Entry<String, Double>> lista = new ArrayList<>(acumulado.entrySet());
         lista.sort((a, b) -> Double.compare(b.getValue(), a.getValue()));
-        return lista.subList(0, Math.min(top, lista.size()));
+        return lista.subList(0, Math.min(Math.max(0, top), lista.size()));
     }
 
     /** Ganancia estimada del día; ignora productos sin precio de costo. */
@@ -81,10 +82,10 @@ public class ReporteService {
         BigDecimal ganancia = BigDecimal.ZERO;
         for (Venta v : ventasDelDia(fecha)) {
             for (DetalleVenta d : v.getDetalles()) {
-                BigDecimal costo = d.getProducto().getPrecioCosto();
+                BigDecimal costo = d.getCostoAplicado();
                 if (costo != null) {
-                    BigDecimal margen = d.getPrecioAplicado().subtract(costo);
-                    ganancia = ganancia.add(margen.multiply(BigDecimal.valueOf(d.getCantidad())));
+                    BigDecimal costoTotal = Dinero.redondear(costo.multiply(BigDecimal.valueOf(d.getCantidad())));
+                    ganancia = ganancia.add(d.getSubtotal().subtract(costoTotal));
                 }
             }
         }

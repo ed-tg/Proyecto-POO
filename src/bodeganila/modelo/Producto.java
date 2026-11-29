@@ -31,7 +31,7 @@ public abstract sealed class Producto implements Comparable<Producto>
         if (codigo == null || codigo.trim().isEmpty()) {
             throw new IllegalArgumentException("El código no puede estar vacío");
         }
-        if (stock < 0) {
+        if (!Double.isFinite(stock) || stock < 0 || Math.abs(stock * 1000 - Math.rint(stock * 1000)) > 0.0000001) {
             throw new IllegalArgumentException("El stock no puede ser negativo");
         }
         this.codigo = codigo.trim().toUpperCase();
@@ -56,7 +56,7 @@ public abstract sealed class Producto implements Comparable<Producto>
 
     /** Validación base; las subclases la refuerzan (entera, peso mínimo, etc.). */
     public void validarCantidad(double cantidad) {
-        if (cantidad <= 0) {
+        if (!Double.isFinite(cantidad) || cantidad <= 0 || Math.abs(cantidad * 1000 - Math.rint(cantidad * 1000)) > 0.0000001) {
             throw new IllegalArgumentException("La cantidad debe ser mayor a 0");
         }
     }
@@ -125,7 +125,9 @@ public abstract sealed class Producto implements Comparable<Producto>
         if (precio == null || precio.signum() <= 0) {
             throw new IllegalArgumentException("El precio debe ser mayor a 0");
         }
-        this.precio = Dinero.redondear(precio);
+        BigDecimal redondeado = Dinero.redondear(precio);
+        if (redondeado.signum() <= 0) throw new IllegalArgumentException("El precio redondeado debe ser mayor a 0");
+        this.precio = redondeado;
     }
 
     public final void setPrecioCosto(BigDecimal precioCosto) {
@@ -136,8 +138,11 @@ public abstract sealed class Producto implements Comparable<Producto>
     }
 
     public final void setStockMinimo(double stockMinimo) {
-        if (stockMinimo < 0) {
+        if (!Double.isFinite(stockMinimo) || stockMinimo < 0 || Math.abs(stockMinimo * 1000 - Math.rint(stockMinimo * 1000)) > 0.0000001) {
             throw new IllegalArgumentException("El stock mínimo no puede ser negativo");
+        }
+        if (!getUnidadMedida().admiteDecimales() && stockMinimo != Math.floor(stockMinimo)) {
+            throw new IllegalArgumentException("El stock mínimo debe ser entero");
         }
         this.stockMinimo = stockMinimo;
     }
@@ -149,7 +154,7 @@ public abstract sealed class Producto implements Comparable<Producto>
     /** Cantidad como texto según la unidad: 3 und, 1.25 kg. */
     public String formatearCantidad(double cantidad) {
         return getUnidadMedida().admiteDecimales()
-                ? String.format(Locale.US, "%.2f", cantidad)
+                ? String.format(Locale.US, "%.3f", cantidad)
                 : String.valueOf((long) cantidad);
     }
 
