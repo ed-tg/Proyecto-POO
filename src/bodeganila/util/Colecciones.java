@@ -10,14 +10,17 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 /**
- * Métodos genéricos reutilizables sobre colecciones.
- * Usan comodines (? extends / ? super) y restricciones de tipo (K extends Comparable).
+ * Métodos genéricos reutilizables sobre colecciones. Usan comodines (? extends
+ * / ? super) y restricciones de tipo (K extends Comparable).
  */
 public final class Colecciones {
 
-    private Colecciones() { }
+    private Colecciones() {
+    }
 
-    /** Elementos que cumplen la condición. */
+    /**
+     * Elementos que cumplen la condición.
+     */
     public static <T> List<T> filtrar(Iterable<? extends T> origen, Predicate<? super T> condicion) {
         List<T> resultado = new ArrayList<>();
         for (T elemento : origen) {
@@ -28,7 +31,9 @@ public final class Colecciones {
         return resultado;
     }
 
-    /** Elemento mayor según el comparador (Optional vacío si no hay elementos). */
+    /**
+     * Elemento mayor según el comparador (Optional vacío si no hay elementos).
+     */
     public static <T> Optional<T> maximoPor(Iterable<? extends T> origen, Comparator<? super T> comparador) {
         T mejor = null;
         boolean hay = false;
@@ -41,7 +46,10 @@ public final class Colecciones {
         return hay ? Optional.of(mejor) : Optional.empty();
     }
 
-    /** Agrupa por una clave; la clave debe ser Comparable para que los grupos salgan ordenados. */
+    /**
+     * Agrupa por una clave; la clave debe ser Comparable para que los grupos
+     * salgan ordenados.
+     */
     public static <T, K extends Comparable<? super K>> Map<K, List<T>> agrupar(
             Iterable<? extends T> origen, Function<? super T, ? extends K> clasificador) {
         Map<K, List<T>> grupos = new TreeMap<>();
@@ -52,7 +60,9 @@ public final class Colecciones {
     }
 
     /**
-     * Búsqueda binaria: la lista DEBE estar ordenada por la misma clave que se busca.
+     * Búsqueda binaria: la lista DEBE estar ordenada por la misma clave que se
+     * busca.
+     *
      * @return la posición del elemento, o un valor negativo si no existe
      */
     public static <T, K extends Comparable<? super K>> int buscarBinario(

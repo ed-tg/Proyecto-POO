@@ -5,7 +5,9 @@ import bodeganila.excepciones.BodegaException;
 import bodeganila.util.Dinero;
 import java.math.BigDecimal;
 
-/** Pago en efectivo: recibe el monto entregado y calcula el vuelto. */
+/**
+ * Pago en efectivo: recibe el monto entregado y calcula el vuelto.
+ */
 public final class Efectivo implements MetodoPago {
 
     private final BigDecimal montoRecibido;

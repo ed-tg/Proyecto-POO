@@ -3,7 +3,9 @@ package bodeganila.modelo;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-/** Registro inmutable de una entrada o salida de stock. */
+/**
+ * Registro inmutable de una entrada o salida de stock.
+ */
 public class MovimientoInventario {
 
     private static final DateTimeFormatter FORMATO = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
@@ -16,7 +18,7 @@ public class MovimientoInventario {
     private final double stockResultante;
 
     public MovimientoInventario(Producto producto, TipoMovimiento tipo, double cantidad,
-                                String motivo, double stockResultante) {
+            String motivo, double stockResultante) {
         this.producto = producto;
         this.tipo = tipo;
         this.cantidad = cantidad;
@@ -25,12 +27,29 @@ public class MovimientoInventario {
         this.stockResultante = stockResultante;
     }
 
-    public Producto getProducto() { return producto; }
-    public TipoMovimiento getTipo() { return tipo; }
-    public double getCantidad() { return cantidad; }
-    public LocalDateTime getFecha() { return fecha; }
-    public String getMotivo() { return motivo; }
-    public double getStockResultante() { return stockResultante; }
+    public Producto getProducto() {
+        return producto;
+    }
+
+    public TipoMovimiento getTipo() {
+        return tipo;
+    }
+
+    public double getCantidad() {
+        return cantidad;
+    }
+
+    public LocalDateTime getFecha() {
+        return fecha;
+    }
+
+    public String getMotivo() {
+        return motivo;
+    }
+
+    public double getStockResultante() {
+        return stockResultante;
+    }
 
     @Override
     public String toString() {

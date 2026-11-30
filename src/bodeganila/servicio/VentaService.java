@@ -10,8 +10,8 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Orquesta el proceso de venta, para que Venta no se llene de lógica.
- * Regla clave: el stock se descuenta SOLO al confirmar el pago.
+ * Orquesta el proceso de venta, para que Venta no se llene de lógica. Regla
+ * clave: el stock se descuenta SOLO al confirmar el pago.
  */
 public class VentaService {
 
@@ -24,14 +24,21 @@ public class VentaService {
         this.inventario = inventario;
     }
 
-    /** Abre una venta si no hay otra en curso. */
+    /**
+     * Abre una venta si no hay otra en curso.
+     */
     public Venta iniciarVenta() {
-        if (ventaActual != null) throw new IllegalStateException("Ya hay una venta en curso");
+        if (ventaActual != null) {
+            throw new IllegalStateException("Ya hay una venta en curso");
+        }
         ventaActual = new Venta(siguienteNumero);
         return ventaActual;
     }
 
-    /** Valida existencia y stock (contando lo que ya está en la venta) y agrega la línea. */
+    /**
+     * Valida existencia y stock (contando lo que ya está en la venta) y agrega
+     * la línea.
+     */
     public void agregarProducto(String codigo, double cantidad)
             throws BodegaException {
         exigirVentaActual();
@@ -51,10 +58,9 @@ public class VentaService {
     }
 
     /**
-     * Orden de pasos (así un fallo nunca deja el inventario a medias):
-     *  1) verifica el stock de todas las líneas, sin modificarlo
-     *  2) cobra: si el pago falla, no se toca nada
-     *  3) recién entonces descuenta el stock
+     * Orden de pasos (así un fallo nunca deja el inventario a medias): 1)
+     * verifica el stock de todas las líneas, sin modificarlo 2) cobra: si el
+     * pago falla, no se toca nada 3) recién entonces descuenta el stock
      */
     public Venta finalizarVenta(MetodoPago metodo)
             throws BodegaException {
@@ -76,12 +82,17 @@ public class VentaService {
         return terminada;
     }
 
-    /** Descarta la venta en curso; como el stock no se había tocado, no hay nada que revertir. */
+    /**
+     * Descarta la venta en curso; como el stock no se había tocado, no hay nada
+     * que revertir.
+     */
     public void cancelarVenta() {
         ventaActual = null;
     }
 
-    /** Anula una venta ya cobrada y devuelve el stock. */
+    /**
+     * Anula una venta ya cobrada y devuelve el stock.
+     */
     public void anularVenta(int numero) throws BodegaException {
         Venta venta = buscarVenta(numero);
         venta.anular();
@@ -99,18 +110,29 @@ public class VentaService {
         throw new IllegalArgumentException("No existe la venta N° " + numero);
     }
 
-    /** Última venta cobrada (List es una SequencedCollection desde Java 21: getLast()). */
+    /**
+     * Última venta cobrada (List es una SequencedCollection desde Java 21:
+     * getLast()).
+     */
     public Optional<Venta> getUltimaVenta() {
         return ventas.isEmpty() ? Optional.empty() : Optional.of(ventas.getLast());
     }
 
-    /** Ventas de la más reciente a la más antigua (reversed() es una vista, no una copia). */
+    /**
+     * Ventas de la más reciente a la más antigua (reversed() es una vista, no
+     * una copia).
+     */
     public List<Venta> getVentasRecientes() {
         return Collections.unmodifiableList(ventas.reversed());
     }
 
-    public Venta getVentaActual() { return ventaActual; }
-    public List<Venta> getVentas() { return Collections.unmodifiableList(ventas); }
+    public Venta getVentaActual() {
+        return ventaActual;
+    }
+
+    public List<Venta> getVentas() {
+        return Collections.unmodifiableList(ventas);
+    }
 
     private void exigirVentaActual() {
         if (ventaActual == null) {

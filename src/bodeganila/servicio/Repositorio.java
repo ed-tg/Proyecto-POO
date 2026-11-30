@@ -15,13 +15,17 @@ import java.util.SequencedMap;
 import java.util.function.Predicate;
 
 /**
- * Repositorio genérico en memoria. T está restringido a Producto (T extends Producto),
- * así que puede guardar Producto o cualquiera de sus subclases (Repositorio<ProductoPorPeso>).
- * Es Iterable: se recorre con for-each y su iterador permite remove().
+ * Repositorio genérico en memoria. T está restringido a Producto (T extends
+ * Producto), así que puede guardar Producto o cualquiera de sus subclases
+ * (Repositorio<ProductoPorPeso>). Es Iterable: se recorre con for-each y su
+ * iterador permite remove().
  */
 public class Repositorio<T extends Producto> implements Iterable<T> {
 
-    /** SequencedMap (Java 21): mantiene el orden de inserción y permite firstEntry()/lastEntry(). */
+    /**
+     * SequencedMap (Java 21): mantiene el orden de inserción y permite
+     * firstEntry()/lastEntry().
+     */
     private final SequencedMap<String, T> elementos = new LinkedHashMap<>();
 
     public void agregar(T elemento) throws BodegaException {

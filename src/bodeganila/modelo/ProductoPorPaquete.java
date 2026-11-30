@@ -4,17 +4,20 @@ import bodeganila.util.Dinero;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-/** Se vende por paquete o sachet; guarda cuántas unidades trae cada uno. */
+/**
+ * Se vende por paquete o sachet; guarda cuántas unidades trae cada uno.
+ */
 public final class ProductoPorPaquete extends Producto {
 
     private final int unidadesPorPaquete;
 
     public ProductoPorPaquete(String codigo, String nombre, Categoria categoria,
-                              BigDecimal precio, double stock, double stockMinimo,
-                              int unidadesPorPaquete) {
+            BigDecimal precio, double stock, double stockMinimo,
+            int unidadesPorPaquete) {
         super(codigo, nombre, categoria, precio, stock, stockMinimo);
-        if (stock != Math.floor(stock) || stockMinimo != Math.floor(stockMinimo))
+        if (stock != Math.floor(stock) || stockMinimo != Math.floor(stockMinimo)) {
             throw new IllegalArgumentException("El stock y el mínimo deben ser enteros");
+        }
         if (unidadesPorPaquete <= 0) {
             throw new IllegalArgumentException("Las unidades por paquete deben ser mayores a 0");
         }
@@ -25,7 +28,9 @@ public final class ProductoPorPaquete extends Producto {
         return unidadesPorPaquete;
     }
 
-    /** Precio referencial de una pieza suelta (precio del paquete / unidades). */
+    /**
+     * Precio referencial de una pieza suelta (precio del paquete / unidades).
+     */
     public BigDecimal getPrecioPorUnidadSuelta() {
         return getPrecio().divide(BigDecimal.valueOf(unidadesPorPaquete), 2, RoundingMode.HALF_UP);
     }

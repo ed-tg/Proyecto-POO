@@ -4,13 +4,16 @@ import bodeganila.util.Dinero;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-/** Se vende a granel (arroz, azúcar): el precio es por kilo y la cantidad es decimal. */
+/**
+ * Se vende a granel (arroz, azúcar): el precio es por kilo y la cantidad es
+ * decimal.
+ */
 public final class ProductoPorPeso extends Producto {
 
     public static final double PESO_MINIMO = 0.05;   // 50 gramos
 
     public ProductoPorPeso(String codigo, String nombre, Categoria categoria,
-                           BigDecimal precioPorKilo, double stock, double stockMinimo) {
+            BigDecimal precioPorKilo, double stock, double stockMinimo) {
         super(codigo, nombre, categoria, precioPorKilo, stock, stockMinimo);
     }
 

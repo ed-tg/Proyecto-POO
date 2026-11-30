@@ -8,7 +8,9 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.*;
 
-/** Genera los reportes a partir de las ventas completadas y del inventario. */
+/**
+ * Genera los reportes a partir de las ventas completadas y del inventario.
+ */
 public class ReporteService {
 
     private final VentaService ventaService;
@@ -19,13 +21,18 @@ public class ReporteService {
         this.inventario = inventario;
     }
 
-    /** Ventas completadas (no anuladas) de una fecha. */
+    /**
+     * Ventas completadas (no anuladas) de una fecha.
+     */
     public List<Venta> ventasDelDia(LocalDate fecha) {
         return Colecciones.filtrar(ventaService.getVentas(),
                 v -> v.getEstado() == EstadoVenta.COMPLETADA && v.getFecha().toLocalDate().equals(fecha));
     }
 
-    /** Productos distintos vendidos en el día. TreeSet: sin repetidos y ordenado (orden natural de Producto). */
+    /**
+     * Productos distintos vendidos en el día. TreeSet: sin repetidos y ordenado
+     * (orden natural de Producto).
+     */
     public SortedSet<Producto> productosVendidos(LocalDate fecha) {
         SortedSet<Producto> productos = new TreeSet<>();
         for (Venta v : ventasDelDia(fecha)) {
@@ -36,7 +43,10 @@ public class ReporteService {
         return productos;
     }
 
-    /** Categorías que tuvieron ventas en el día (EnumSet: sin repetidos, en el orden del enum). */
+    /**
+     * Categorías que tuvieron ventas en el día (EnumSet: sin repetidos, en el
+     * orden del enum).
+     */
     public Set<Categoria> categoriasVendidas(LocalDate fecha) {
         Set<Categoria> categorias = EnumSet.noneOf(Categoria.class);
         for (Producto p : productosVendidos(fecha)) {
@@ -61,7 +71,9 @@ public class ReporteService {
         return porMetodo;
     }
 
-    /** Productos más vendidos (cantidad acumulada), de mayor a menor. */
+    /**
+     * Productos más vendidos (cantidad acumulada), de mayor a menor.
+     */
     public List<Map.Entry<String, Double>> productosMasVendidos(int top) {
         Map<String, Double> acumulado = new HashMap<>();
         for (Venta v : ventaService.getVentas()) {
@@ -77,7 +89,9 @@ public class ReporteService {
         return lista.subList(0, Math.min(Math.max(0, top), lista.size()));
     }
 
-    /** Ganancia estimada del día; ignora productos sin precio de costo. */
+    /**
+     * Ganancia estimada del día; ignora productos sin precio de costo.
+     */
     public BigDecimal gananciaEstimada(LocalDate fecha) {
         BigDecimal ganancia = BigDecimal.ZERO;
         for (Venta v : ventasDelDia(fecha)) {

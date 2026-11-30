@@ -10,10 +10,6 @@ import bodeganila.ui.Pantalla;
 import java.awt.GraphicsEnvironment;
 import javax.swing.SwingUtilities;
 
-/**
- * Punto de entrada: arma los objetos y los conecta entre sí.
- * Con el argumento "demo" también carga ventas de ejemplo para ver los reportes con datos.
- */
 public class Main {
 
     public static void main(String[] args) throws BodegaException {

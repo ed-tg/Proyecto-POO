@@ -4,7 +4,9 @@ import bodeganila.util.Dinero;
 import java.math.BigDecimal;
 import java.util.Locale;
 
-/** Errores del negocio y mensajes para cada situación. */
+/**
+ * Errores del negocio y mensajes para cada situación.
+ */
 public class BodegaException extends Exception {
 
     public BodegaException(String mensaje) {

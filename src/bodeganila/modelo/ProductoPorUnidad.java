@@ -3,14 +3,17 @@ package bodeganila.modelo;
 import bodeganila.util.Dinero;
 import java.math.BigDecimal;
 
-/** Se vende de uno en uno (galletas, gaseosas). */
+/**
+ * Se vende de uno en uno (galletas, gaseosas).
+ */
 public final class ProductoPorUnidad extends Producto {
 
     public ProductoPorUnidad(String codigo, String nombre, Categoria categoria,
-                             BigDecimal precio, double stock, double stockMinimo) {
+            BigDecimal precio, double stock, double stockMinimo) {
         super(codigo, nombre, categoria, precio, stock, stockMinimo);
-        if (stock != Math.floor(stock) || stockMinimo != Math.floor(stockMinimo))
+        if (stock != Math.floor(stock) || stockMinimo != Math.floor(stockMinimo)) {
             throw new IllegalArgumentException("El stock y el mínimo deben ser enteros");
+        }
     }
 
     @Override
