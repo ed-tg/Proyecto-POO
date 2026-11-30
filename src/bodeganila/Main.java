@@ -6,6 +6,9 @@ import bodeganila.servicio.Inventario;
 import bodeganila.servicio.ReporteService;
 import bodeganila.servicio.VentaService;
 import bodeganila.ui.Menu;
+import bodeganila.ui.Pantalla;
+import java.awt.GraphicsEnvironment;
+import javax.swing.SwingUtilities;
 
 /**
  * Punto de entrada: arma los objetos y los conecta entre sí.
@@ -20,10 +23,16 @@ public class Main {
         VentaService ventaService = new VentaService(inventario);
         ReporteService reporteService = new ReporteService(ventaService, inventario);
 
-        if (args.length > 0 && args[0].equalsIgnoreCase("demo")) {
+        boolean demo = java.util.Arrays.stream(args).anyMatch("demo"::equalsIgnoreCase);
+        boolean consola = java.util.Arrays.stream(args).anyMatch("consola"::equalsIgnoreCase);
+        if (demo) {
             DatosQuiosco.cargarVentasDeEjemplo(ventaService);
         }
 
-        new Menu(inventario, ventaService, reporteService).iniciar();
+        if (consola || GraphicsEnvironment.isHeadless()) {
+            new Menu(inventario, ventaService, reporteService).iniciar();
+        } else {
+            SwingUtilities.invokeLater(() -> new Pantalla(inventario, ventaService, reporteService).setVisible(true));
+        }
     }
 }
