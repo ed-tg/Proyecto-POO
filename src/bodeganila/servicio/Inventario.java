@@ -36,7 +36,6 @@ public class Inventario implements Iterable<Producto> {
     ######
     ELIMINACION DEFINTIVA:
         los productos dados de baja que nunca se vendieron.
-        retorna los productos eliminardos
     ######
      */
     public int eliminarBajasSinVentas() {
@@ -135,9 +134,7 @@ public class Inventario implements Iterable<Producto> {
         registrar(p, TipoMovimiento.ENTRADA, cantidad, motivo);
     }
 
-    /**
-     * Merma, vencimiento, rotura: descuenta stock sin que haya venta.
-     */
+    // ###### AJUSTE: VENCIMIENTO, ROTURA (descuenta) ######
     public void registrarAjuste(String codigo, double cantidad, String motivo)
             throws BodegaException {
         Producto p = buscarPorCodigo(codigo);
@@ -145,9 +142,7 @@ public class Inventario implements Iterable<Producto> {
         registrar(p, TipoMovimiento.AJUSTE, cantidad, motivo);
     }
 
-    /**
-     * Comprueba el stock SIN modificarlo (se usa antes de cobrar).
-     */
+    // ###### VERIFICAR STOCK SIN MODIFICAR ######
     public void verificarStock(String codigo, double cantidad)
             throws BodegaException {
         Producto p = buscarPorCodigo(codigo);
@@ -172,10 +167,7 @@ public class Inventario implements Iterable<Producto> {
     }
 
     // ###### VALORES ######
-    /**
-     * Valor del stock actual a precio de costo (ignora productos sin costo
-     * registrado).
-     */
+    // ###### VALOR DEL STOCK ACTUAL TOTAL (COSTO)
     public BigDecimal calcularValorInventario() {
         BigDecimal total = BigDecimal.ZERO;
         for (Producto p : this) {
@@ -186,17 +178,12 @@ public class Inventario implements Iterable<Producto> {
         return total;
     }
 
-    /**
-     * Valor del stock actual si todo se vendiera al precio de venta.
-     */
+    // ###### PRECIO VENTA ######
     public BigDecimal calcularValorDeVenta() {
         return sumarPrecioVenta(listarActivos());
     }
 
-    /**
-     * Comodín "? extends Producto": acepta una lista de Producto o de cualquier
-     * subclase, solo para lectura.
-     */
+    // ###### ACEPTA LISTAS DE CUALQUIER TIPO, SIN RESTRICCION ######
     private static BigDecimal sumarPrecioVenta(Collection<? extends Producto> productos) {
         BigDecimal total = BigDecimal.ZERO;
         for (Producto p : productos) {
@@ -218,18 +205,11 @@ public class Inventario implements Iterable<Producto> {
         return Colecciones.filtrar(historial, m -> m.getFecha().toLocalDate().equals(fecha));
     }
 
-    /**
-     * SequencedCollection (Java 21): getLast() devuelve el último elemento sin
-     * buscarlo a mano.
-     */
     public Optional<MovimientoInventario> getUltimoMovimiento() {
         return historial.isEmpty() ? Optional.empty() : Optional.of(historial.getLast());
     }
 
-    /**
-     * Los n movimientos más recientes, del último al primero (reversed()
-     * recorre al revés).
-     */
+    // ###### MOVIMIENTOS RECIENTES ######
     public List<MovimientoInventario> getMovimientosRecientes(int n) {
         List<MovimientoInventario> recientes = new ArrayList<>();
         for (MovimientoInventario m : historial.reversed()) {
@@ -242,10 +222,7 @@ public class Inventario implements Iterable<Producto> {
     }
 
     // ###### PRIVADOS ######
-    /**
-     * Busca incluso productos dados de baja (necesario para anular ventas
-     * antiguas).
-     */
+    // ###### BUSCA PRODUCTOS DADOS DE BAJA ######
     private Producto obtener(String codigo) throws BodegaException {
         return repositorio.buscar(codigo).orElseThrow(() -> BodegaException.productoNoEncontrado(codigo));
     }

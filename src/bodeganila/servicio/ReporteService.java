@@ -65,7 +65,7 @@ public class ReporteService {
         return porMetodo;
     }
 
-    // ###### PRODUCTOS MAS VENTIDOS ######
+    // ###### PRODUCTOS MAS VENDIDOS ######
     public List<Map.Entry<String, Double>> productosMasVendidos(int top) {
         Map<String, Double> acumulado = new HashMap<>();
         for (Venta v : ventaService.getVentas()) {

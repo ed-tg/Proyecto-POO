@@ -22,7 +22,6 @@ public class Main {
         boolean consola = java.util.Arrays.stream(args).anyMatch("consola"::equalsIgnoreCase);
         boolean interfazGrafica = !consola && !GraphicsEnvironment.isHeadless();
         boolean sinDemo = java.util.Arrays.stream(args).anyMatch("sin-demo"::equalsIgnoreCase);
-        // En la ventana se cargan ejemplos por defecto; sin-demo permite iniciar sin ellos.
         boolean demo = !sinDemo && (interfazGrafica
                 || java.util.Arrays.stream(args).anyMatch("demo"::equalsIgnoreCase));
         if (demo) {
