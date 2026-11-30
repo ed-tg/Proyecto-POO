@@ -15,10 +15,6 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
-/**
- * Una transacción completa. Solo guarda datos y reglas propias; el proceso lo
- * orquesta VentaService.
- */
 public class Venta implements Iterable<DetalleVenta> {
 
     private static final DateTimeFormatter FORMATO = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
@@ -35,10 +31,10 @@ public class Venta implements Iterable<DetalleVenta> {
         this.fecha = LocalDateTime.now();
     }
 
-    /**
-     * Si el producto ya está en la venta, suma la cantidad en lugar de duplicar
-     * la línea.
-     */
+    /*
+    Si el producto ya está en la venta, suma la cantidad en lugar de duplicar
+    la línea.
+    */
     public void agregarDetalle(Producto producto, double cantidad) {
         exigirEnCurso();
         for (int i = 0; i < detalles.size(); i++) {
@@ -76,9 +72,7 @@ public class Venta implements Iterable<DetalleVenta> {
         return total;
     }
 
-    /**
-     * Cobra la venta. Si el pago falla, la venta sigue en curso y nada cambia.
-     */
+    // ###### COBRO (si el pago falla, la venta sigue en curso y nada cambia)
     public void completar(MetodoPago metodo) throws BodegaException {
         exigirEnCurso();
         if (detalles.isEmpty()) {
@@ -103,6 +97,7 @@ public class Venta implements Iterable<DetalleVenta> {
         }
     }
 
+    // ###### Ticket ######
     public String generarTicket() {
         StringBuilder sb = new StringBuilder();
         sb.append("=============== BODEGA NILA ===============\n");
@@ -118,7 +113,6 @@ public class Venta implements Iterable<DetalleVenta> {
         sb.append("TOTAL: ").append(Dinero.formatear(getTotal())).append("\n");
         if (metodoPago != null) {
             sb.append("Pago: ").append(metodoPago.getNombre()).append("\n");
-            // switch exhaustivo: el compilador sabe que MetodoPago solo tiene estas dos formas
             String extra = switch (metodoPago) {
                 case Efectivo e ->
                     "Recibido: " + Dinero.formatear(e.getMontoRecibido());
@@ -133,9 +127,11 @@ public class Venta implements Iterable<DetalleVenta> {
         return sb.toString();
     }
 
-    /**
-     * Permite recorrer la venta con for-each: for (DetalleVenta d : venta).
-     */
+    /*
+    ######
+    PERMITE RECORRER LA VENTA CON FOR-EACH: (DetalleVenta d : venta)
+    ######
+    */
     @Override
     public Iterator<DetalleVenta> iterator() {
         return Collections.unmodifiableList(detalles).iterator();

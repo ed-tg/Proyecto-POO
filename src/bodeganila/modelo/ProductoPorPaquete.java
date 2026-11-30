@@ -4,9 +4,6 @@ import bodeganila.util.Dinero;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-/**
- * Se vende por paquete o sachet; guarda cuántas unidades trae cada uno.
- */
 public final class ProductoPorPaquete extends Producto {
 
     private final int unidadesPorPaquete;
@@ -28,9 +25,7 @@ public final class ProductoPorPaquete extends Producto {
         return unidadesPorPaquete;
     }
 
-    /**
-     * Precio referencial de una pieza suelta (precio del paquete / unidades).
-     */
+    // ###### PRECIO POR PIEZA SUELTA ######
     public BigDecimal getPrecioPorUnidadSuelta() {
         return getPrecio().divide(BigDecimal.valueOf(unidadesPorPaquete), 2, RoundingMode.HALF_UP);
     }

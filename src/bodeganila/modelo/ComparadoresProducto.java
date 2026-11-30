@@ -2,10 +2,7 @@ package bodeganila.modelo;
 
 import java.util.Comparator;
 
-/**
- * Criterios de orden para listar productos (se pasan a List.sort o a
- * Inventario.listarOrdenado).
- */
+// ###### CRITERIOS DE ORDEN PARA LA LISTA DE PRODUCTOS ######
 public final class ComparadoresProducto {
 
     private ComparadoresProducto() {

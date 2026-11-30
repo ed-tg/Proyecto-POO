@@ -9,12 +9,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.*;
 
-/**
- * Colección de productos: busca, ordena, repone, descuenta y detecta stock
- * bajo. Es Iterable<Producto>, así que se recorre con for-each: for (Producto p
- * : inventario). Cada cambio de stock genera un MovimientoInventario. Por ahora
- * guarda todo en memoria; más adelante se conectará a la base de datos.
- */
 public class Inventario implements Iterable<Producto> {
 
     private final Repositorio<Producto> repositorio = new Repositorio<>();
@@ -25,7 +19,7 @@ public class Inventario implements Iterable<Producto> {
         return repositorio.iterator();
     }
 
-    // ------------------------------------------------------------ altas y bajas
+    // ###### ALTAS Y BAJAS ######
     public void agregarProducto(Producto p) throws BodegaException {
         repositorio.agregar(p);
         if (p.getStock() > 0) {
@@ -33,20 +27,17 @@ public class Inventario implements Iterable<Producto> {
         }
     }
 
-    /**
-     * Baja lógica: el producto deja de aparecer, pero se conserva para el
-     * historial.
-     */
+    // ###### ELIMINACION LOGICA ######
     public void darDeBaja(String codigo) throws BodegaException {
         buscarPorCodigo(codigo).setActivo(false);
     }
 
-    /**
-     * Elimina definitivamente los productos dados de baja que nunca se
-     * vendieron. Usa Iterator.remove(), la forma segura de borrar mientras se
-     * recorre una colección.
-     *
-     * @return cuántos productos se eliminaron
+    /*
+    ######
+    ELIMINACION DEFINTIVA:
+        los productos dados de baja que nunca se vendieron.
+        retorna los productos eliminardos
+    ######
      */
     public int eliminarBajasSinVentas() {
         int eliminados = 0;
@@ -70,10 +61,8 @@ public class Inventario implements Iterable<Producto> {
         return false;
     }
 
-    // ----------------------------------------------------------------- búsquedas
-    /**
-     * Solo productos activos.
-     */
+    // ###### BUSQUEDAS ######
+    // ###### PRODUCTOS ACTIVOS ######
     public Producto buscarPorCodigo(String codigo) throws BodegaException {
         Producto p = obtener(codigo);
         if (!p.isActivo()) {
@@ -91,17 +80,14 @@ public class Inventario implements Iterable<Producto> {
         return Colecciones.filtrar(this, p -> p.isActivo() && p.getCategoria() == categoria);
     }
 
-    /**
-     * Búsqueda binaria por código: ordena por código y luego divide el rango a
-     * la mitad.
-     */
+    // ###### BUSQUEDA BINARIA POR CODIGO ######
     public Optional<Producto> buscarBinarioPorCodigo(String codigo) {
         List<Producto> ordenada = listarOrdenado(ComparadoresProducto.POR_CODIGO);
         int posicion = Colecciones.buscarBinario(ordenada, codigo.trim().toUpperCase(), Producto::getCodigo);
         return posicion >= 0 ? Optional.of(ordenada.get(posicion)) : Optional.empty();
     }
 
-    // ------------------------------------------------------------------ listados
+    // ###### LISTADOS ######
     public List<Producto> listarActivos() {
         return Colecciones.filtrar(this, Producto::isActivo);
     }
@@ -116,17 +102,12 @@ public class Inventario implements Iterable<Producto> {
         return lista;
     }
 
-    /**
-     * Productos activos agrupados por categoría, en el orden del enum.
-     */
+    // ###### PRODUCTOS ACTIVOS AGRUPADOS POR CATEGORIAS ######
     public Map<Categoria, List<Producto>> agruparPorCategoria() {
         return Colecciones.agrupar(listarActivos(), Producto::getCategoria);
     }
 
-    /**
-     * Conjunto de categorías que tienen al menos un producto con stock
-     * (EnumSet: rápido y ordenado).
-     */
+    // ###### CATEGORIAS CON ALMENOS UNA UNIDAD ######
     public Set<Categoria> categoriasConStock() {
         Set<Categoria> categorias = EnumSet.noneOf(Categoria.class);
         for (Producto p : this) {
@@ -141,15 +122,13 @@ public class Inventario implements Iterable<Producto> {
         return Colecciones.maximoPor(listarActivos(), ComparadoresProducto.POR_PRECIO);
     }
 
-    /**
-     * Último producto activo registrado.
-     */
+    // ###### ULTIMO PRODUCTO ACTIVO ES EL QUE SE ACABA DE REGISTRAR ######
     public Optional<Producto> ultimoProductoRegistrado() {
         List<Producto> activos = listarActivos();
         return activos.isEmpty() ? Optional.empty() : Optional.of(activos.getLast());
     }
 
-    // ------------------------------------------------------------ movimientos de stock
+    // ###### MOVIMIENTOS DE STOCK ######
     public void reponer(String codigo, double cantidad, String motivo) throws BodegaException {
         Producto p = buscarPorCodigo(codigo);
         p.aumentarStock(cantidad);
@@ -192,7 +171,7 @@ public class Inventario implements Iterable<Producto> {
         registrar(p, TipoMovimiento.DEVOLUCION, cantidad, "Anulación de venta #" + numeroVenta);
     }
 
-    // ------------------------------------------------------------------ valores
+    // ###### VALORES ######
     /**
      * Valor del stock actual a precio de costo (ignora productos sin costo
      * registrado).
@@ -226,7 +205,7 @@ public class Inventario implements Iterable<Producto> {
         return total;
     }
 
-    // ------------------------------------------------------------------ historial
+    // ###### HISTORIAL ######
     public List<MovimientoInventario> getHistorial() {
         return Collections.unmodifiableList(historial);
     }
@@ -262,7 +241,7 @@ public class Inventario implements Iterable<Producto> {
         return recientes;
     }
 
-    // -------------------------------------------------------------------- privados
+    // ###### PRIVADOS ######
     /**
      * Busca incluso productos dados de baja (necesario para anular ventas
      * antiguas).

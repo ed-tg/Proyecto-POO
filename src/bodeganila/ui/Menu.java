@@ -18,10 +18,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Scanner;
 
-/**
- * Interfaz de consola. No tiene reglas de negocio: solo pide datos, llama a los
- * servicios y muestra resultados.
- */
 public class Menu {
 
     private interface Accion {
@@ -40,7 +36,7 @@ public class Menu {
         this.reporteService = reporteService;
     }
 
-    // ================================================================ menús
+    // ###### MENUS ######
     public void iniciar() {
         int op;
         do {
@@ -262,7 +258,7 @@ public class Menu {
         } while (op != 0);
     }
 
-    // ================================================================ flujo de venta
+    // ###### FLUJO DE VENTA ######
     private void nuevaVenta() {
         ventaService.iniciarVenta();
         int op;
@@ -296,9 +292,11 @@ public class Menu {
         } while (op != 0);
     }
 
-    /**
-     * @return true si la venta quedó cobrada
-     */
+    /*
+    ######
+    RETORNA TRUE SE LA VENTA QUEDO COBRADA
+    ######
+    */
     private boolean cobrar() {
         final boolean[] cobrada = {false};
         ejecutarSeguro(() -> {
@@ -351,7 +349,7 @@ public class Menu {
         }
     }
 
-    // ================================================================ productos
+    // ###### PRODUCTOS ######
     private void registrarProducto() throws Exception {
         System.out.println("Tipo: 1. Por unidad  2. Por paquete  3. Por peso (precio por kilo)");
         int tipo = leerEntero("Tipo: ");
@@ -437,10 +435,7 @@ public class Menu {
         }
     }
 
-    /**
-     * switch exhaustivo sobre la clase sellada: sin default, y si se agrega una
-     * subclase el compilador avisa.
-     */
+    // ###### FORMA DE VENTA ######
     private static String formaDeVenta(Producto p) {
         return switch (p) {
             case ProductoPorUnidad u ->
@@ -452,10 +447,7 @@ public class Menu {
         };
     }
 
-    // ================================================================ manejo uniforme de errores
-    /**
-     * Todos los errores esperables se muestran igual y el programa no se cae.
-     */
+    // MANEJO DE ERRORES
     private void ejecutarSeguro(Accion accion) {
         try {
             accion.ejecutar();
@@ -466,7 +458,7 @@ public class Menu {
         }
     }
 
-    // ================================================================ lectura validada
+    // ###### LECTURA VALIDADA ######
     private String leerTexto(String mensaje) {
         return leerTexto(mensaje, false);
     }

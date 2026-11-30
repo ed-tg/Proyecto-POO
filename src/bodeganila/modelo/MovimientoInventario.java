@@ -3,9 +3,7 @@ package bodeganila.modelo;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-/**
- * Registro inmutable de una entrada o salida de stock.
- */
+// ###### REGISTRO DE ENTRADA O SALIDA DE STOCK ######
 public class MovimientoInventario {
 
     private static final DateTimeFormatter FORMATO = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");

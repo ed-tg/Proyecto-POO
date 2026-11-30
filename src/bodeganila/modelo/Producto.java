@@ -8,14 +8,6 @@ import java.math.BigDecimal;
 import java.util.Locale;
 import java.util.Objects;
 
-/**
- * Clase abstracta: contiene lo común a todo producto. Las subclases definen la
- * forma de venta (por unidad, por paquete, por peso). La categoría es un dato
- * (enum), no una subclase.
- *
- * Convención de stock: se mide en la misma unidad en que se vende (unidades,
- * paquetes o kilogramos según el tipo de producto).
- */
 public abstract sealed class Producto implements Comparable<Producto>
         permits ProductoPorUnidad, ProductoPorPaquete, ProductoPorPeso {
 
@@ -23,10 +15,10 @@ public abstract sealed class Producto implements Comparable<Producto>
     private String nombre;
     private Categoria categoria;
     private BigDecimal precio;
-    private BigDecimal precioCosto;     // opcional (null = no se conoce)
+    private BigDecimal precioCosto;
     private double stock;
     private double stockMinimo;
-    private boolean activo = true;      // baja lógica
+    private boolean activo = true;
 
     protected Producto(String codigo, String nombre, Categoria categoria,
             BigDecimal precio, double stock, double stockMinimo) {
@@ -44,32 +36,26 @@ public abstract sealed class Producto implements Comparable<Producto>
         this.stock = stock;
     }
 
-    // ---------------------------------------------------- comportamiento polimórfico
-    /**
-     * Cada subclase define cómo calcula el subtotal con un precio unitario
-     * dado.
-     */
+    // ###### COMPORTAMIENTO ######
+    
+    // ###### SUBTOTAL CON UN PRECIO UNITARIO ######
     public abstract BigDecimal calcularSubtotal(double cantidad, BigDecimal precioUnitario);
 
     public abstract UnidadMedida getUnidadMedida();
 
-    /**
-     * Subtotal con el precio actual del producto.
-     */
+    // ###### SUBTOTAL ######
     public final BigDecimal calcularSubtotal(double cantidad) {
         return calcularSubtotal(cantidad, precio);
     }
 
-    /**
-     * Validación base; las subclases la refuerzan (entera, peso mínimo, etc.).
-     */
+    // ###### VALIDACION BASE ######
     public void validarCantidad(double cantidad) {
         if (!Double.isFinite(cantidad) || cantidad <= 0 || Math.abs(cantidad * 1000 - Math.rint(cantidad * 1000)) > 0.0000001) {
             throw new IllegalArgumentException("La cantidad debe ser mayor a 0");
         }
     }
 
-    // --------------------------------------------------------------------- stock
+    // ###### STOCK ######
     public boolean hayStock(double cantidad) {
         return stock >= cantidad;
     }
@@ -91,22 +77,18 @@ public abstract sealed class Producto implements Comparable<Producto>
         return stock <= stockMinimo;
     }
 
-    /**
-     * Evita errores de coma flotante al sumar/restar kilos (0.1 + 0.2).
-     */
+    // ###### EVITA ERRORES DE COMA FLOTANTE ######
     private static double redondearStock(double valor) {
         return Math.round(valor * 1000.0) / 1000.0;
     }
 
-    // ------------------------------------------------------------------- ganancia
-    /**
-     * Ganancia por unidad vendida, o null si no se conoce el costo.
-     */
+    // ###### GANANCIA ######
+    
+    // ###### GANANCIA POR UNIDAD VENDIDA (null si no se concoe el costo) ######
     public BigDecimal getMargenUnitario() {
         return precioCosto == null ? null : precio.subtract(precioCosto);
     }
 
-    // ------------------------------------------------------ getters y setters
     public String getCodigo() {
         return codigo;
     }
@@ -185,25 +167,25 @@ public abstract sealed class Producto implements Comparable<Producto>
         this.activo = activo;
     }
 
-    /**
-     * Cantidad como texto según la unidad: 3 und, 1.25 kg.
-     */
+    // ###### CANTIDAD COMO TEXTO ######
     public String formatearCantidad(double cantidad) {
         return getUnidadMedida().admiteDecimales()
                 ? String.format(Locale.US, "%.3f", cantidad)
                 : String.valueOf((long) cantidad);
     }
 
-    /**
-     * Orden natural: alfabético por nombre y, si empatan, por código.
-     */
+    /* 
+    ######
+    Orden: alfabético, por nombre o si empatan por código.
+    ###### 
+    */ 
     @Override
     public int compareTo(Producto otro) {
         int c = nombre.compareToIgnoreCase(otro.nombre);
         return c != 0 ? c : codigo.compareTo(otro.codigo);
     }
 
-    // ------------------------------------------------------- equals / hashCode
+    // ###### EQUALS / HASHCODE
     @Override
     public boolean equals(Object o) {
         if (this == o) {

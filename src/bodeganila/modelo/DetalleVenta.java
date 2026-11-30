@@ -2,10 +2,6 @@ package bodeganila.modelo;
 
 import java.math.BigDecimal;
 
-/**
- * Una línea de la venta. Guarda el precio aplicado: si el precio cambia
- * después, no se altera.
- */
 public class DetalleVenta {
 
     private final Producto producto;
@@ -14,17 +10,12 @@ public class DetalleVenta {
     private final BigDecimal costoAplicado;
     private final String nombreAplicado;
 
-    /**
-     * Línea nueva: toma el precio actual del producto.
-     */
+    // ###### LINEA NUEVA ######
     public DetalleVenta(Producto producto, double cantidad) {
         this(producto, cantidad, producto.getPrecio());
     }
 
-    /**
-     * Para reconstruir una línea ya guardada (por ejemplo, desde la base de
-     * datos).
-     */
+    // ###### RECONSTRUYE LA LINEA GUARDADA ######
     public DetalleVenta(Producto producto, double cantidad, BigDecimal precioAplicado) {
         producto.validarCantidad(cantidad);
         this.producto = producto;
@@ -34,9 +25,7 @@ public class DetalleVenta {
         this.nombreAplicado = producto.getNombre();
     }
 
-    /**
-     * Conserva los datos originales al ampliar una línea.
-     */
+    // Conserva los datos originales al ampliar una línea.
     private DetalleVenta(DetalleVenta anterior, double cantidad) {
         this.producto = anterior.producto;
         this.cantidad = cantidad;
@@ -45,9 +34,7 @@ public class DetalleVenta {
         this.nombreAplicado = anterior.nombreAplicado;
     }
 
-    /**
-     * Devuelve una línea nueva con la cantidad acumulada.
-     */
+    // ###### DEVUELVE LA CANTIDAD ACUMULADA
     DetalleVenta conCantidadAdicional(double extra) {
         producto.validarCantidad(extra);
         double total = BigDecimal.valueOf(cantidad).add(BigDecimal.valueOf(extra)).doubleValue();
@@ -55,9 +42,7 @@ public class DetalleVenta {
         return new DetalleVenta(this, total);
     }
 
-    /**
-     * El cálculo lo hace la subclase de Producto (polimorfismo).
-     */
+    // ###### CALCULOS ######
     public BigDecimal getSubtotal() {
         return producto.calcularSubtotal(cantidad, precioAplicado);
     }
@@ -83,6 +68,7 @@ public class DetalleVenta {
     }
 
     public String getCantidadTexto() {
-        return producto.formatearCantidad(cantidad) + " " + producto.getUnidadMedida().getAbreviatura();
+        return producto.formatearCantidad(cantidad) + " " 
+                + producto.getUnidadMedida().getAbreviatura();
     }
 }

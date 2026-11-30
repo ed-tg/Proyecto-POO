@@ -3,15 +3,16 @@ package bodeganila.util;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-/**
- * Utilidades para manejar dinero con BigDecimal (evita errores de redondeo de
- * double).
- */
+/*
+######
+USO DE BIGDECIMAL PARA EVITAR ERRORES DE RECONDEO
+######
+*/
 public final class Dinero {
 
-    private Dinero() {
-    }
+    private Dinero() {}
 
+    // ###### REDONDEAR MONTO ######
     public static BigDecimal redondear(BigDecimal monto) {
         return monto.setScale(2, RoundingMode.HALF_UP);
     }

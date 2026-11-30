@@ -116,11 +116,7 @@ public final class DatosQuiosco {
         return c;
     }
 
-    /*
-     * Registra algunas ventas (pasando por VentaService, como en el uso real)
-     * para que los reportes tengan datos. La última queda anulada, para mostrar
-     * la devolución de stock.
-     */
+    // ###### REGISTRO VENTAS EJEMPLO ######
     public static void cargarVentasDeEjemplo(VentaService ventas) throws BodegaException {
         vender(ventas, new Efectivo(new BigDecimal("20")),
                 "BEB001", 2, "GOL001", 3, "ABA001", 1.5);
@@ -138,9 +134,7 @@ public final class DatosQuiosco {
     }
 
     // ###### AYUDA ######
-    /**
-     * lineas = código, cantidad, código, cantidad...
-     */
+    // COLUMNAS: CODIGO  |  CANTIDAD  |  código  |  cantidad...
     private static Venta vender(VentaService ventas, MetodoPago pago, Object... lineas) throws BodegaException {
         ventas.iniciarVenta();
         for (int i = 0; i < lineas.length; i += 2) {
@@ -164,13 +158,12 @@ public final class DatosQuiosco {
         return p;
     }
 
-    /**
-     * precio y costo son POR KILO; stock y mínimo en kilogramos.
-     */
+    // ###### PRECIO Y COSTO POR KILO ######
     private static Producto porPeso(String codigo, String nombre, Categoria categoria,
             String precioKilo, String costoKilo, double stockKg, double minimoKg) {
         Producto p = new ProductoPorPeso(codigo, nombre, categoria, new BigDecimal(precioKilo), stockKg, minimoKg);
         p.setPrecioCosto(new BigDecimal(costoKilo));
+        
         return p;
     }
 }

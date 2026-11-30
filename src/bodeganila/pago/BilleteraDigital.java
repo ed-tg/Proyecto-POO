@@ -2,10 +2,6 @@ package bodeganila.pago;
 
 import java.math.BigDecimal;
 
-/**
- * Yape o Plin: solo se registra (no se conecta con la app real) y nunca hay
- * vuelto.
- */
 public final class BilleteraDigital implements MetodoPago {
 
     public enum Proveedor {
@@ -23,7 +19,7 @@ public final class BilleteraDigital implements MetodoPago {
     }
 
     private final Proveedor proveedor;
-    private final String numeroOperacion;   // opcional
+    private final String numeroOperacion;   // OPCIONAL
 
     public BilleteraDigital(Proveedor proveedor, String numeroOperacion) {
         if (proveedor == null) {

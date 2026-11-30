@@ -9,18 +9,17 @@ import java.util.TreeMap;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
-/**
- * Métodos genéricos reutilizables sobre colecciones. Usan comodines (? extends
- * / ? super) y restricciones de tipo (K extends Comparable).
- */
+/*
+######
+USO DE COMODINES Y RESTRICCIONES
+######
+*/
 public final class Colecciones {
 
     private Colecciones() {
     }
 
-    /**
-     * Elementos que cumplen la condición.
-     */
+    // ###### ELEMENTOS QUE CUMPLEN UNA CONDICION ESPECIICA
     public static <T> List<T> filtrar(Iterable<? extends T> origen, Predicate<? super T> condicion) {
         List<T> resultado = new ArrayList<>();
         for (T elemento : origen) {
@@ -31,9 +30,7 @@ public final class Colecciones {
         return resultado;
     }
 
-    /**
-     * Elemento mayor según el comparador (Optional vacío si no hay elementos).
-     */
+    // ###### ELEMENTO MAYOR ######
     public static <T> Optional<T> maximoPor(Iterable<? extends T> origen, Comparator<? super T> comparador) {
         T mejor = null;
         boolean hay = false;
@@ -46,10 +43,7 @@ public final class Colecciones {
         return hay ? Optional.of(mejor) : Optional.empty();
     }
 
-    /**
-     * Agrupa por una clave; la clave debe ser Comparable para que los grupos
-     * salgan ordenados.
-     */
+    // ###### AGRUPACION POR CLAVE ######
     public static <T, K extends Comparable<? super K>> Map<K, List<T>> agrupar(
             Iterable<? extends T> origen, Function<? super T, ? extends K> clasificador) {
         Map<K, List<T>> grupos = new TreeMap<>();
@@ -59,12 +53,12 @@ public final class Colecciones {
         return grupos;
     }
 
-    /**
-     * Búsqueda binaria: la lista DEBE estar ordenada por la misma clave que se
-     * busca.
-     *
-     * @return la posición del elemento, o un valor negativo si no existe
-     */
+    /*
+    ######
+    BUSQUEDA BINARIA (lista previamente ordenada)
+    RETORNA LA POSICION DEL ELEMENTO SI EXISTE
+    ######
+    */
     public static <T, K extends Comparable<? super K>> int buscarBinario(
             List<? extends T> ordenada, K clave, Function<? super T, ? extends K> extractor) {
         int bajo = 0;

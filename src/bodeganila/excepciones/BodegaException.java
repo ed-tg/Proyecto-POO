@@ -4,9 +4,7 @@ import bodeganila.util.Dinero;
 import java.math.BigDecimal;
 import java.util.Locale;
 
-/**
- * Errores del negocio y mensajes para cada situación.
- */
+// MANEJO DE ERRORES DEL NEGOCIO
 public class BodegaException extends Exception {
 
     public BodegaException(String mensaje) {
@@ -22,7 +20,8 @@ public class BodegaException extends Exception {
     }
 
     public static BodegaException stockInsuficiente(String nombre, double disponible, double solicitado) {
-        return new BodegaException("Stock insuficiente de " + nombre + ": hay " + cantidad(disponible)
+        return new BodegaException("Stock insuficiente de " + nombre + 
+                ": hay " + cantidad(disponible)
                 + ", se pidieron " + cantidad(solicitado));
     }
 
@@ -31,8 +30,9 @@ public class BodegaException extends Exception {
     }
 
     public static BodegaException pagoInsuficiente(BigDecimal total, BigDecimal recibido) {
-        return new BodegaException("Pago insuficiente: total " + Dinero.formatear(total) + ", recibido "
-                + Dinero.formatear(recibido) + ", faltan " + Dinero.formatear(total.subtract(recibido)));
+        return new BodegaException("Pago insuficiente: total " + Dinero.formatear(total) 
+                + ", recibido " + Dinero.formatear(recibido) + 
+                ", faltan " + Dinero.formatear(total.subtract(recibido)));
     }
 
     private static String cantidad(double valor) {

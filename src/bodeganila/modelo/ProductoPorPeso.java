@@ -4,13 +4,9 @@ import bodeganila.util.Dinero;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-/**
- * Se vende a granel (arroz, azúcar): el precio es por kilo y la cantidad es
- * decimal.
- */
 public final class ProductoPorPeso extends Producto {
 
-    public static final double PESO_MINIMO = 0.05;   // 50 gramos
+    public static final double PESO_MINIMO = 0.05;   // 50 GRAMOS
 
     public ProductoPorPeso(String codigo, String nombre, Categoria categoria,
             BigDecimal precioPorKilo, double stock, double stockMinimo) {
@@ -28,7 +24,7 @@ public final class ProductoPorPeso extends Producto {
     @Override
     public BigDecimal calcularSubtotal(double cantidad, BigDecimal precioPorKilo) {
         validarCantidad(cantidad);
-        BigDecimal kilos = BigDecimal.valueOf(cantidad).setScale(3, RoundingMode.HALF_UP);  // al gramo
+        BigDecimal kilos = BigDecimal.valueOf(cantidad).setScale(3, RoundingMode.HALF_UP);
         return Dinero.redondear(precioPorKilo.multiply(kilos));
     }
 

@@ -12,9 +12,7 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
-/**
- * Ventana de ventas, productos, inventario y reportes.
- */
+// ###### INTERFAZ GRAFICA ######
 public class Pantalla extends JFrame {
 
     private final Inventario inventario;
@@ -47,9 +45,7 @@ public class Pantalla extends JFrame {
         setLocationRelativeTo(null);
     }
 
-    /**
-     * Construye el formulario y la tabla de la venta en curso.
-     */
+    // ###### VENTAS ######
     private JPanel panelVentas() {
         JPanel panel = base();
         JPanel datos = new JPanel(new GridLayout(3, 4, 10, 8));
@@ -105,9 +101,7 @@ public class Pantalla extends JFrame {
         return panel;
     }
 
-    /**
-     * Presenta el catálogo y sus operaciones de mantenimiento.
-     */
+    // ###### PRODUCTOS E INVENTARIO ######
     private JPanel panelProductos() {
         JPanel panel = base();
         JPanel barra = new JPanel(new FlowLayout(FlowLayout.LEFT));
@@ -138,9 +132,7 @@ public class Pantalla extends JFrame {
         return panel;
     }
 
-    /**
-     * Presenta reportes calculados con los datos de la sesión.
-     */
+    // ###### REPORTES ######
     private JPanel panelReportes() {
         JPanel panel = base();
         JPanel botones = new JPanel(new FlowLayout(FlowLayout.LEFT));
@@ -191,9 +183,7 @@ public class Pantalla extends JFrame {
         actualizarTodo();
     }
 
-    /**
-     * Solicita el pago y muestra el ticket al completar la venta.
-     */
+    // ###### SOLICITA EL PAGO Y MUESTRA EL TICKET AL FINALIZAR ######
     private void cobrar() throws Exception {
         if (ventas.getVentaActual().estaVacia()) {
             throw new IllegalArgumentException("Agrega al menos un producto.");
@@ -223,9 +213,7 @@ public class Pantalla extends JFrame {
         mostrarTexto("Ticket", venta.generarTicket());
     }
 
-    /**
-     * Solicita los datos de un producto nuevo.
-     */
+    // ###### REGISTRO DE UN PRODUCTO ######
     private void registrar() throws Exception {
         JTextField cod = new JTextField(), nombre = new JTextField(), pv = new JTextField(), costo = new JTextField("0"), inicial = new JTextField("0"), minimo = new JTextField("0"), piezas = new JTextField("1");
         JComboBox<String> tipo = new JComboBox<>(new String[]{"Por unidad", "Por paquete", "Por peso (kg)"});

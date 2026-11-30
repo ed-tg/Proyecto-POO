@@ -3,9 +3,6 @@ package bodeganila.modelo;
 import bodeganila.util.Dinero;
 import java.math.BigDecimal;
 
-/**
- * Se vende de uno en uno (galletas, gaseosas).
- */
 public final class ProductoPorUnidad extends Producto {
 
     public ProductoPorUnidad(String codigo, String nombre, Categoria categoria,
