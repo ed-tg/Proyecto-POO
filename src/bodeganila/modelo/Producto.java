@@ -1,6 +1,7 @@
 package bodeganila.modelo;
 
-import bodeganila.excepciones.StockInsuficienteException;
+import bodeganila.excepciones.BodegaException;
+
 import bodeganila.util.Dinero;
 
 import java.math.BigDecimal;
@@ -72,10 +73,10 @@ public abstract sealed class Producto implements Comparable<Producto>
         stock = redondearStock(stock + cantidad);
     }
 
-    public void descontarStock(double cantidad) throws StockInsuficienteException {
+    public void descontarStock(double cantidad) throws BodegaException {
         validarCantidad(cantidad);
         if (!hayStock(cantidad)) {
-            throw new StockInsuficienteException(nombre, stock, cantidad);
+            throw BodegaException.stockInsuficiente(nombre, stock, cantidad);
         }
         stock = redondearStock(stock - cantidad);
     }

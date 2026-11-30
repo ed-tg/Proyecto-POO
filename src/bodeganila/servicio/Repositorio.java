@@ -1,6 +1,7 @@
 package bodeganila.servicio;
 
-import bodeganila.excepciones.ProductoDuplicadoException;
+import bodeganila.excepciones.BodegaException;
+
 import bodeganila.modelo.Producto;
 import bodeganila.util.Colecciones;
 
@@ -23,9 +24,9 @@ public class Repositorio<T extends Producto> implements Iterable<T> {
     /** SequencedMap (Java 21): mantiene el orden de inserción y permite firstEntry()/lastEntry(). */
     private final SequencedMap<String, T> elementos = new LinkedHashMap<>();
 
-    public void agregar(T elemento) throws ProductoDuplicadoException {
+    public void agregar(T elemento) throws BodegaException {
         if (elementos.containsKey(elemento.getCodigo())) {
-            throw new ProductoDuplicadoException(elemento.getCodigo());
+            throw BodegaException.productoDuplicado(elemento.getCodigo());
         }
         elementos.put(elemento.getCodigo(), elemento);
     }

@@ -1,6 +1,7 @@
 package bodeganila.pago;
 
-import bodeganila.excepciones.PagoInsuficienteException;
+import bodeganila.excepciones.BodegaException;
+
 import bodeganila.util.Dinero;
 import java.math.BigDecimal;
 
@@ -26,9 +27,9 @@ public final class Efectivo implements MetodoPago {
     }
 
     @Override
-    public BigDecimal procesarPago(BigDecimal total) throws PagoInsuficienteException {
+    public BigDecimal procesarPago(BigDecimal total) throws BodegaException {
         if (montoRecibido.compareTo(total) < 0) {
-            throw new PagoInsuficienteException(total, montoRecibido);
+            throw BodegaException.pagoInsuficiente(total, montoRecibido);
         }
         return Dinero.redondear(montoRecibido.subtract(total));
     }

@@ -33,14 +33,14 @@ public class VentaService {
 
     /** Valida existencia y stock (contando lo que ya está en la venta) y agrega la línea. */
     public void agregarProducto(String codigo, double cantidad)
-            throws ProductoNoEncontradoException, StockInsuficienteException {
+            throws BodegaException {
         exigirVentaActual();
         Producto producto = inventario.buscarPorCodigo(codigo);
         producto.validarCantidad(cantidad);
         double total = java.math.BigDecimal.valueOf(ventaActual.getCantidadDe(producto))
                 .add(java.math.BigDecimal.valueOf(cantidad)).doubleValue();
         if (!producto.hayStock(total)) {
-            throw new StockInsuficienteException(producto.getNombre(), producto.getStock(), total);
+            throw BodegaException.stockInsuficiente(producto.getNombre(), producto.getStock(), total);
         }
         ventaActual.agregarDetalle(producto, cantidad);
     }
@@ -57,11 +57,10 @@ public class VentaService {
      *  3) recién entonces descuenta el stock
      */
     public Venta finalizarVenta(MetodoPago metodo)
-            throws VentaVaciaException, StockInsuficienteException,
-                   PagoInsuficienteException, ProductoNoEncontradoException {
+            throws BodegaException {
         exigirVentaActual();
         if (ventaActual.estaVacia()) {
-            throw new VentaVaciaException();
+            throw BodegaException.ventaVacia();
         }
         for (DetalleVenta d : ventaActual.getDetalles()) {
             inventario.verificarStock(d.getProducto().getCodigo(), d.getCantidad());
@@ -83,7 +82,7 @@ public class VentaService {
     }
 
     /** Anula una venta ya cobrada y devuelve el stock. */
-    public void anularVenta(int numero) throws ProductoNoEncontradoException {
+    public void anularVenta(int numero) throws BodegaException {
         Venta venta = buscarVenta(numero);
         venta.anular();
         for (DetalleVenta d : venta.getDetalles()) {

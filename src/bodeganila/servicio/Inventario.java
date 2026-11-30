@@ -1,8 +1,7 @@
 package bodeganila.servicio;
 
-import bodeganila.excepciones.ProductoDuplicadoException;
-import bodeganila.excepciones.ProductoNoEncontradoException;
-import bodeganila.excepciones.StockInsuficienteException;
+import bodeganila.excepciones.BodegaException;
+
 import bodeganila.modelo.*;
 import bodeganila.util.Colecciones;
 
@@ -28,7 +27,7 @@ public class Inventario implements Iterable<Producto> {
 
     // ------------------------------------------------------------ altas y bajas
 
-    public void agregarProducto(Producto p) throws ProductoDuplicadoException {
+    public void agregarProducto(Producto p) throws BodegaException {
         repositorio.agregar(p);
         if (p.getStock() > 0) {
             registrar(p, TipoMovimiento.ENTRADA, p.getStock(), "Stock inicial");
@@ -36,7 +35,7 @@ public class Inventario implements Iterable<Producto> {
     }
 
     /** Baja lógica: el producto deja de aparecer, pero se conserva para el historial. */
-    public void darDeBaja(String codigo) throws ProductoNoEncontradoException {
+    public void darDeBaja(String codigo) throws BodegaException {
         buscarPorCodigo(codigo).setActivo(false);
     }
 
@@ -70,10 +69,10 @@ public class Inventario implements Iterable<Producto> {
     // ----------------------------------------------------------------- búsquedas
 
     /** Solo productos activos. */
-    public Producto buscarPorCodigo(String codigo) throws ProductoNoEncontradoException {
+    public Producto buscarPorCodigo(String codigo) throws BodegaException {
         Producto p = obtener(codigo);
         if (!p.isActivo()) {
-            throw new ProductoNoEncontradoException(codigo);
+            throw BodegaException.productoNoEncontrado(codigo);
         }
         return p;
     }
@@ -138,7 +137,7 @@ public class Inventario implements Iterable<Producto> {
 
     // ------------------------------------------------------------ movimientos de stock
 
-    public void reponer(String codigo, double cantidad, String motivo) throws ProductoNoEncontradoException {
+    public void reponer(String codigo, double cantidad, String motivo) throws BodegaException {
         Producto p = buscarPorCodigo(codigo);
         p.aumentarStock(cantidad);
         registrar(p, TipoMovimiento.ENTRADA, cantidad, motivo);
@@ -146,7 +145,7 @@ public class Inventario implements Iterable<Producto> {
 
     /** Merma, vencimiento, rotura: descuenta stock sin que haya venta. */
     public void registrarAjuste(String codigo, double cantidad, String motivo)
-            throws ProductoNoEncontradoException, StockInsuficienteException {
+            throws BodegaException {
         Producto p = buscarPorCodigo(codigo);
         p.descontarStock(cantidad);
         registrar(p, TipoMovimiento.AJUSTE, cantidad, motivo);
@@ -154,23 +153,23 @@ public class Inventario implements Iterable<Producto> {
 
     /** Comprueba el stock SIN modificarlo (se usa antes de cobrar). */
     public void verificarStock(String codigo, double cantidad)
-            throws ProductoNoEncontradoException, StockInsuficienteException {
+            throws BodegaException {
         Producto p = buscarPorCodigo(codigo);
         p.validarCantidad(cantidad);
         if (!p.hayStock(cantidad)) {
-            throw new StockInsuficienteException(p.getNombre(), p.getStock(), cantidad);
+            throw BodegaException.stockInsuficiente(p.getNombre(), p.getStock(), cantidad);
         }
     }
 
     public void descontarPorVenta(String codigo, double cantidad, int numeroVenta)
-            throws ProductoNoEncontradoException, StockInsuficienteException {
+            throws BodegaException {
         Producto p = obtener(codigo);
         p.descontarStock(cantidad);
         registrar(p, TipoMovimiento.SALIDA_VENTA, cantidad, "Venta #" + numeroVenta);
     }
 
     public void devolverPorAnulacion(String codigo, double cantidad, int numeroVenta)
-            throws ProductoNoEncontradoException {
+            throws BodegaException {
         Producto p = obtener(codigo);
         p.aumentarStock(cantidad);
         registrar(p, TipoMovimiento.DEVOLUCION, cantidad, "Anulación de venta #" + numeroVenta);
@@ -237,8 +236,8 @@ public class Inventario implements Iterable<Producto> {
     // -------------------------------------------------------------------- privados
 
     /** Busca incluso productos dados de baja (necesario para anular ventas antiguas). */
-    private Producto obtener(String codigo) throws ProductoNoEncontradoException {
-        return repositorio.buscar(codigo).orElseThrow(() -> new ProductoNoEncontradoException(codigo));
+    private Producto obtener(String codigo) throws BodegaException {
+        return repositorio.buscar(codigo).orElseThrow(() -> BodegaException.productoNoEncontrado(codigo));
     }
 
     private void registrar(Producto p, TipoMovimiento tipo, double cantidad, String motivo) {

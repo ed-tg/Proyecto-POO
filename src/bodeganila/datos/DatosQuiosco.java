@@ -1,7 +1,6 @@
 package bodeganila.datos;
 
 import bodeganila.excepciones.BodegaException;
-import bodeganila.excepciones.ProductoDuplicadoException;
 import bodeganila.modelo.*;
 import bodeganila.pago.BilleteraDigital;
 import bodeganila.pago.Efectivo;
@@ -30,7 +29,7 @@ public final class DatosQuiosco {
 
     private DatosQuiosco() { }
 
-    public static void cargarCatalogo(Inventario inventario) throws ProductoDuplicadoException {
+    public static void cargarCatalogo(Inventario inventario) throws BodegaException {
         for (Producto p : crearCatalogo()) {
             inventario.agregarProducto(p);
         }

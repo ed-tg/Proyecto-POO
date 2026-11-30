@@ -1,7 +1,7 @@
 package bodeganila.modelo;
 
-import bodeganila.excepciones.PagoInsuficienteException;
-import bodeganila.excepciones.VentaVaciaException;
+import bodeganila.excepciones.BodegaException;
+
 import bodeganila.pago.BilleteraDigital;
 import bodeganila.pago.Efectivo;
 import bodeganila.pago.MetodoPago;
@@ -71,10 +71,10 @@ public class Venta implements Iterable<DetalleVenta> {
     }
 
     /** Cobra la venta. Si el pago falla, la venta sigue en curso y nada cambia. */
-    public void completar(MetodoPago metodo) throws VentaVaciaException, PagoInsuficienteException {
+    public void completar(MetodoPago metodo) throws BodegaException {
         exigirEnCurso();
         if (detalles.isEmpty()) {
-            throw new VentaVaciaException();
+            throw BodegaException.ventaVacia();
         }
         BigDecimal vueltoCalculado = metodo.procesarPago(getTotal());
         this.metodoPago = metodo;
