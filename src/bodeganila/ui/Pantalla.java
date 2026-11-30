@@ -21,7 +21,7 @@ public class Pantalla extends JFrame {
     private final JLabel producto = new JLabel("—"), precio = new JLabel("—"), stock = new JLabel("—");
     private final JLabel total = new JLabel("S/ 0.00");
     private final DefaultTableModel detalle = tabla("Código", "Producto", "Cantidad", "Precio", "Subtotal");
-    private final DefaultTableModel catalogo = tabla("Código", "Producto", "Categoría", "Precio", "Stock", "Mínimo");
+    private final DefaultTableModel catalogo = tabla("Código", "Producto", "Categoría", "Precio", "Stock", "Unidad", "Mínimo");
     private final JTable tablaDetalle = new JTable(detalle), tablaCatalogo = new JTable(catalogo);
     private final JTextField filtro = new JTextField(18);
     private final JTextArea reporte = new JTextArea();
@@ -239,7 +239,11 @@ public class Pantalla extends JFrame {
     }
     private void actualizarCatalogo() {
         catalogo.setRowCount(0);
-        for (Producto p : inventario.buscarPorNombre(filtro.getText())) catalogo.addRow(new Object[]{p.getCodigo(), p.getNombre(), p.getCategoria(), Dinero.formatear(p.getPrecio()), p.formatearCantidad(p.getStock()) + " " + p.getUnidadMedida().getAbreviatura(), p.formatearCantidad(p.getStockMinimo())});
+        for (Producto p : inventario.buscarPorNombre(filtro.getText())) {
+            catalogo.addRow(new Object[]{p.getCodigo(), p.getNombre(), p.getCategoria(),
+                    Dinero.formatear(p.getPrecio()), p.formatearCantidad(p.getStock()),
+                    p.getUnidadMedida().getAbreviatura(), p.formatearCantidad(p.getStockMinimo())});
+        }
     }
     private static double numero(String texto) { return Double.parseDouble(texto.trim().replace(',', '.')); }
     private static BigDecimal dinero(String texto) { return new BigDecimal(texto.trim().replace(',', '.')); }
